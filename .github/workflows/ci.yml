@@ -53,6 +53,14 @@ jobs:
       - name: Run benchmarks
         run: pnpm --filter ./apps/backend/ run bench
 
+  docker:
+    permissions:
+      contents: read
+
+    uses: ./.github/workflows/docker.yml
+    with:
+      push: false
+
   code-checks:
     name: Code checks
     runs-on: ubuntu-latest
