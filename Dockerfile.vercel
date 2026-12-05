@@ -1,7 +1,7 @@
 # --- Build stage ---
 
 FROM node:26-slim AS build
-RUN corepack enable
+RUN npm install -g corepack && corepack enable
 WORKDIR /app
 
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
@@ -18,7 +18,7 @@ RUN pnpm run build:frontend
 # --- Production stage ---
 
 FROM node:26-slim
-RUN corepack enable
+RUN npm install -g corepack && corepack enable
 WORKDIR /app
 
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
