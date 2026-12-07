@@ -86,6 +86,9 @@ jobs:
       - name: Lint (deduped deps)
         run: pnpm run lint:deps
 
+      - name: Check GraphQL types
+        run: pnpm --filter ./packages/core/ run check-graphql-types
+
       # core and frontend check vendored sources against dependency versions
       # this fork runs ahead on. Drop the filter once those line up.
       - name: Typecheck
