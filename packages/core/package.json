@@ -84,7 +84,7 @@
     "@graphql-codegen/typescript-operations": "7.0.3",
     "@octokit/graphql-schema": "16.0.0",
     "@testing-library/dom": "10.4.2",
-    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/jest-dom": "8.0.0",
     "@uppercod/css-to-object": "1.1.1",
     "graphql": "17.1.0",
     "js-yaml": "5.5.0",
