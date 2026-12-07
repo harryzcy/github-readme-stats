@@ -58,7 +58,7 @@ const checkOnly = process.argv.includes("--check");
 
 /** @type {TypeScriptPluginConfig & TypeScriptDocumentsPluginConfig} */
 const config = {
-  emitLegacyCommonJSImports: false,
+  importExtension: ".js",
   enumsAsTypes: true,
   skipTypename: true,
   useTypeImports: true,
