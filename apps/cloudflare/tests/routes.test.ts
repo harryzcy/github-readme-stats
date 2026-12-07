@@ -67,13 +67,15 @@ describe("routing", () => {
     await expect(response.text()).resolves.toContain("GitHub Readme Stats");
   });
 
-  it("disallows crawlers in robots.txt", async () => {
+  it("keeps crawlers out of the API in robots.txt", async () => {
     const response = await fetchWorker("/robots.txt");
 
     expect(response.headers.get("Content-Type")).toBe(
       "text/plain;charset=UTF-8",
     );
-    await expect(response.text()).resolves.toContain("Disallow: /");
+    await expect(response.text()).resolves.toBe(
+      "User-agent: *\nDisallow: /api\n",
+    );
   });
 
   it.each(["/nope", "/api/nope", "/api/pin/extra"])(

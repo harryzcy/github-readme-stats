@@ -57,7 +57,7 @@ export default {
     }
 
     if (route === "/robots.txt") {
-      return new Response("User-agent: *\nDisallow: /\nAllow: /$", {
+      return new Response("User-agent: *\nDisallow: /api\n", {
         headers: {
           "Content-Type": "text/plain;charset=UTF-8",
           "Cache-Control": "max-age=600", // 10 min
