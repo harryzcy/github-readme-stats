@@ -12,6 +12,7 @@ export interface Env {
   [binding: string]: string | undefined;
   BLACKLIST?: string;
   IS_CLOUDFLARE?: string;
+  WAKATIME_API_DOMAINS?: string;
 }
 
 type AccessType = "username" | "gist" | "wakatime";
@@ -45,6 +46,8 @@ const ID_PARAM: Record<AccessType, string> = {
   gist: "id",
   wakatime: "username",
 };
+
+const WAKATIME_DEFAULT_DOMAIN = "wakatime.com";
 
 let configured = false;
 
@@ -132,6 +135,22 @@ const guardAccess = (
       secondaryMessage: "Please deploy your own instance",
       renderOptions,
     });
+  }
+
+  const { api_domain } = req.query;
+  if (type === "wakatime" && api_domain) {
+    const domain = api_domain.replace(/\/$/, "");
+    const allowedDomains = [
+      WAKATIME_DEFAULT_DOMAIN,
+      ...parseList(env.WAKATIME_API_DOMAINS),
+    ];
+    if (!allowedDomains.includes(domain)) {
+      return renderError({
+        message: "This api_domain is not whitelisted",
+        secondaryMessage: "Please deploy your own instance",
+        renderOptions,
+      });
+    }
   }
 
   return null;

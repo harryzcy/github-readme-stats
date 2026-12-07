@@ -134,6 +134,45 @@ describe("gist access", () => {
   });
 });
 
+describe("wakatime api_domain", () => {
+  it("serves the card without an api_domain", async () => {
+    await fetchWorker("/api/wakatime?username=alan");
+
+    expect(cards.wakatime).toHaveBeenCalledOnce();
+  });
+
+  it("serves wakatime.com without configuration", async () => {
+    await fetchWorker("/api/wakatime?username=alan&api_domain=wakatime.com/");
+
+    expect(cards.wakatime).toHaveBeenCalledOnce();
+  });
+
+  it("serves a configured domain", async () => {
+    await fetchWorker("/api/wakatime?username=alan&api_domain=wakapi.dev", {
+      WAKATIME_API_DOMAINS: "hakatime.example,wakapi.dev",
+    });
+
+    expect(cards.wakatime).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    "attacker.example",
+    "wakapi.dev.attacker.example",
+    "wakapi.dev@attacker.example",
+    "wakapi.dev//",
+  ])("refuses %s", async (domain) => {
+    const response = await fetchWorker(
+      `/api/wakatime?username=alan&api_domain=${encodeURIComponent(domain)}`,
+      { WAKATIME_API_DOMAINS: "wakapi.dev" },
+    );
+
+    await expect(card(response)).resolves.toContain(
+      "This api_domain is not whitelisted",
+    );
+    expect(cards.wakatime).not.toHaveBeenCalled();
+  });
+});
+
 describe("error cards", () => {
   it("rewrites core's issue tracker to this fork", async () => {
     cards.api.mockResolvedValueOnce({
