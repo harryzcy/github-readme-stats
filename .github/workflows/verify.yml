@@ -95,7 +95,7 @@ jobs:
           # cannot reach production green. Only workerd runs the real thing:
           # the unit tests run under node and cannot see a runtime difference.
           check "landing page" "/" "GitHub Readme Stats" || failures=$((failures + 1))
-          check "robots.txt" "/robots.txt" "Disallow: /" || failures=$((failures + 1))
+          check "robots.txt" "/robots.txt" "Disallow: /api" || failures=$((failures + 1))
           check "stats card" "/api?username=$CARD_USERNAME" "</svg>" || failures=$((failures + 1))
           check "pin card" "/api/pin?username=$CARD_USERNAME&repo=$CARD_REPO" "</svg>" || failures=$((failures + 1))
           check "top languages card" "/api/top-langs?username=$CARD_USERNAME" "</svg>" || failures=$((failures + 1))
