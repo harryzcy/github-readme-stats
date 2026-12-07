@@ -11,6 +11,7 @@ import {
 import { RequestAdapter, ResponseAdapter } from "./adapter.js";
 import { ensureConfig, fromCore } from "./core.js";
 import type { Env } from "./core.js";
+import dedent from "dedent"
 
 export default {
   async fetch(request, env) {
@@ -31,10 +32,13 @@ export default {
 
     if (route === "/") {
       return new Response(
-        `<!DOCTYPE html>
+        dedent`<!DOCTYPE html>
+        <html lang="en">
           <head>
             <title>GitHub Readme Stats</title>
             <meta name="description" content="⚡ Dynamically generated stats for your github readmes" />
+            <meta charset="utf-8">
+            <meta name="viewport">
             <link rel="canonical" href="https://github-readme-stats.zcy.dev/" />
           </head>
           <body>
