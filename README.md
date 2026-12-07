@@ -34,7 +34,7 @@ To migrate from [github-readme-stats](https://github.com/anuraghazra/github-read
 + https://github-readme-stats.zcy.dev/api?username=octocat&theme=radical
 ```
 
-Parameters are compatible with upstream. See [Compatibility Notes](https://github-readme-stats-vercel.zcy.dev/frontend/docs/fork/#compatibility-notes).
+Parameters are compatible with upstream. See [Compatibility Notes](https://github-readme-stats-vercel.zcy.dev/frontend/docs/fork/#compatibility-notes). One exception: the WakaTime card's `api_domain` only accepts `wakatime.com` and `wakapi.dev`; for any other self-hosted WakaTime server, run your own instance.
 
 ## Card Types
 

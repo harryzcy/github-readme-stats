@@ -64,7 +64,10 @@ describe("routing", () => {
     expect(response.headers.get("Content-Type")).toBe(
       "text/html;charset=UTF-8",
     );
-    await expect(response.text()).resolves.toContain("GitHub Readme Stats");
+    const body = await response.text();
+    expect(body).toMatch(/^<!DOCTYPE html>\n<html lang="en">\n/);
+    expect(body).toContain('<meta charset="utf-8" />');
+    expect(body).toContain("GitHub Readme Stats");
   });
 
   it("keeps crawlers out of the API in robots.txt", async () => {
