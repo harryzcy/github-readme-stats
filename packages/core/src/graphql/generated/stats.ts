@@ -1,10 +1,10 @@
 // Generated file — see .github/CONTRIBUTING.md
 
-/** Internal type. DO NOT USE DIRECTLY. */
-type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 import type * as Types from "./common.js";
 
 import { graphqlDocument } from "../graphqlDocument.js";
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type RepoNodeFragment = { name: string; stargazerCount: number };
 
 export type RepoStarsFragment = {
@@ -106,7 +106,7 @@ fragment RepoStars on User {
     first: 100
     after: $after
     ownerAffiliations: $ownerAffiliations
-    orderBy: {direction: DESC, field: STARGAZERS}
+    orderBy: { direction: DESC, field: STARGAZERS }
   ) {
     totalCount
     nodes {
@@ -176,7 +176,7 @@ fragment RepoStars on User {
     first: 100
     after: $after
     ownerAffiliations: $ownerAffiliations
-    orderBy: {direction: DESC, field: STARGAZERS}
+    orderBy: { direction: DESC, field: STARGAZERS }
   ) {
     totalCount
     nodes {
