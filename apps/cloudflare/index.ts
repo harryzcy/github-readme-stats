@@ -12,6 +12,27 @@ import { RequestAdapter, ResponseAdapter } from "./adapter.js";
 import { ensureConfig, fromCore } from "./core.js";
 import type { Env } from "./core.js";
 
+const LANDING_PAGE = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Readme Stats</title>
+    <meta name="description" content="⚡ Dynamically generated stats for your github readmes" />
+    <link rel="canonical" href="https://github-readme-stats.zcy.dev/" />
+  </head>
+  <body>
+    <h1>GitHub Readme Stats</h1>
+    <p>⚡ Dynamically generated stats for your github readmes</p>
+    <p>
+      <span style="visibility: hidden;">⚡ </span>
+      <span>Hosted on Cloudflare from permanent fork: </span>
+      <a href="https://github.com/harryzcy/github-readme-stats">harryzcy/github-readme-stats</a>
+    </p>
+  </body>
+</html>
+`;
+
 export default {
   async fetch(request, env) {
     env.IS_CLOUDFLARE = "true"; // used to detect if running on Cloudflare
@@ -30,30 +51,12 @@ export default {
         : pathname;
 
     if (route === "/") {
-      return new Response(
-        `<!DOCTYPE html>
-          <head>
-            <title>GitHub Readme Stats</title>
-            <meta name="description" content="⚡ Dynamically generated stats for your github readmes" />
-            <link rel="canonical" href="https://github-readme-stats.zcy.dev/" />
-          </head>
-          <body>
-            <h1>GitHub Readme Stats</h1>
-            <p>⚡ Dynamically generated stats for your github readmes</p>
-            <p>
-              <span style="visibility: hidden;">⚡ </span>
-              <span>Hosted on Cloudflare from permanent fork: </span>
-              <a href="https://github.com/harryzcy/github-readme-stats">harryzcy/github-readme-stats</a>
-            </p>
-          </body>
-        </html>`,
-        {
-          headers: {
-            "Content-Type": "text/html;charset=UTF-8",
-            "Cache-Control": "max-age=600", // 10 min
-          },
+      return new Response(LANDING_PAGE, {
+        headers: {
+          "Content-Type": "text/html;charset=UTF-8",
+          "Cache-Control": "max-age=600", // 10 min
         },
-      );
+      });
     }
 
     if (route === "/robots.txt") {
