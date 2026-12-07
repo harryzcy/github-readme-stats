@@ -67,8 +67,12 @@ const config = {
   scalars: { DateTime: "string" },
 };
 
-// GitHub's SDL declares a few fields twice, which trips SDL validation
-const schemaAst = buildSchema(githubSchema.idl, { assumeValidSDL: true });
+// GitHub's SDL declares a few fields twice and deprecates some fields its interfaces don't,
+// which trips SDL and schema validation
+const schemaAst = buildSchema(githubSchema.idl, {
+  assumeValid: true,
+  assumeValidSDL: true,
+});
 // printed once: every query output reuses it
 const schemaDocument = parse(printSchema(schemaAst));
 
