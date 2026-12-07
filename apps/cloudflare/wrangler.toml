@@ -7,6 +7,8 @@ compatibility_date = "2026-08-25"
 # upstream, which blocked them in 2020 to shed load from its public instance.
 BLACKLIST = "renovate-bot,technote-space,sw-yx"
 
+WAKATIME_API_DOMAINS = "wakapi.dev"
+
 [observability]
 [observability.logs]
 enabled = true
