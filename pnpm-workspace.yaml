@@ -6,7 +6,7 @@ catalog:
   "@vitest/coverage-v8": 5.0.0
   axios: ^1.21.1
   jsdom: 31.0.1
-  nock: 15.0.6
+  nock: 15.0.7
   vitest: 5.0.0
 
 # Deliberately stricter than pnpm's 1440 default (7 days vs 1)

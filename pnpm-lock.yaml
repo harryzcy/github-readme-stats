@@ -174,8 +174,8 @@ catalogs:
       specifier: 31.0.1
       version: 31.0.1
     nock:
-      specifier: 15.0.6
-      version: 15.0.6
+      specifier: 15.0.7
+      version: 15.0.7
     vitest:
       specifier: 5.0.0
       version: 5.0.0
@@ -256,7 +256,7 @@ importers:
         version: 31.0.1(@noble/hashes@1.8.0)
       nock:
         specifier: catalog:default
-        version: 15.0.6(supports-color@10.2.2)
+        version: 15.0.7(supports-color@10.2.2)
       supertest:
         specifier: 7.3.2
         version: 7.3.2(supports-color@10.2.2)
@@ -408,7 +408,7 @@ importers:
         version: 31.0.1(@noble/hashes@1.8.0)
       nock:
         specifier: catalog:default
-        version: 15.0.6(supports-color@10.2.2)
+        version: 15.0.7(supports-color@10.2.2)
       vitest:
         specifier: catalog:default
         version: 5.0.0(@types/node@24.19.4)(@vitest/coverage-v8@5.0.0)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.8(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1451,8 +1451,8 @@ packages:
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
 
-  '@mswjs/interceptors@0.45.12':
-    resolution: {integrity: sha512-LLttQ/SSmseGFD/sNiHv9q34hd4gmPLN9uQdIIsU/V/o2AgTJm3dWoKHA4KTj0BzAans6CoEmpHYmp80yp69VA==}
+  '@mswjs/interceptors@0.45.14':
+    resolution: {integrity: sha512-2y8lEnhEKzgxSoALB7ibIPpUJ68YqWmvGjYO2D6Z4dAmMAr7kG9Poh6HiW1poT+okHGSr6LgsbqO8rDDH7MsSg==}
     engines: {node: '>=22'}
 
   '@napi-rs/wasm-runtime@1.2.6':
@@ -4042,8 +4042,8 @@ packages:
   nlcst-to-string@4.0.0:
     resolution: {integrity: sha512-YKLBCcUYKAg0FNlOBT6aI91qFmSiFKiluk655WzPF+DDMA02qIyy8uiRqI8QXtcFpEvll12LpL5MXqEmAZ+dcA==}
 
-  nock@15.0.6:
-    resolution: {integrity: sha512-eyOJ1wemcgJZ+PQC3lecfF3gQc2SAmGlQ4mHGfFXcOa/+7v0qjnX+ft/NV2F+4vCwzkXZqik3gS6ZIjh+QcigQ==}
+  nock@15.0.7:
+    resolution: {integrity: sha512-BH7UHCRo/zHX0PT0oyz6RH0KZwkYo6TiSF5eJ3gg8lrvtSW6aKiNAXTmWUbHxmjMfvvrTT0ygl7/WM15XoAthg==}
     engines: {node: '>=22.20.0'}
 
   node-domexception@1.0.0:
@@ -6236,7 +6236,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@mswjs/interceptors@0.45.12(supports-color@10.2.2)':
+  '@mswjs/interceptors@0.45.14(supports-color@10.2.2)':
     dependencies:
       '@open-draft/until': 3.0.1
       '@types/debug': 4.1.13
@@ -9114,9 +9114,9 @@ snapshots:
     dependencies:
       '@types/nlcst': 2.0.3
 
-  nock@15.0.6(supports-color@10.2.2):
+  nock@15.0.7(supports-color@10.2.2):
     dependencies:
-      '@mswjs/interceptors': 0.45.12(supports-color@10.2.2)
+      '@mswjs/interceptors': 0.45.14(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
