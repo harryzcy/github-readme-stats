@@ -373,8 +373,8 @@ importers:
         specifier: catalog:default
         version: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       emoji-name-map:
-        specifier: ^2.0.3
-        version: 2.0.3
+        specifier: ^2.0.4
+        version: 2.0.4
     devDependencies:
       '@graphql-codegen/core':
         specifier: 7.0.0
@@ -2792,8 +2792,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  emoji-name-map@2.0.3:
-    resolution: {integrity: sha512-3KBuQuhYkRtLd9utBKfTtclbWP3IytC1FNcXg+NKARltPSYpkg/MLiklGv4vLwl8A8jMQjdneXNBYx8k0rrg+g==}
+  emoji-name-map@2.0.4:
+    resolution: {integrity: sha512-loZRWk0E354rSEDZklAYeKeNisYIu6N3btMoaIIOVMjxd8JbbhgapU+UwZirscQsP1oY2dBCClyWmYJXHQNwfg==}
 
   encodeurl@2.0.0:
     resolution: {integrity: sha512-Q0n9HRi4m6JuGIV1eFlmvJB7ZEVxu93IrMyiMsGC0lrMJMWzRgx6WGquyfQgZVb31vhGgXnfmPNNXmxnOkRBrg==}
@@ -7284,7 +7284,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  emoji-name-map@2.0.3: {}
+  emoji-name-map@2.0.4: {}
 
   encodeurl@2.0.0: {}
 
