@@ -401,8 +401,8 @@ importers:
         specifier: 17.1.0
         version: 17.1.0
       js-yaml:
-        specifier: 5.5.1
-        version: 5.5.1
+        specifier: 5.6.0
+        version: 5.6.0
       jsdom:
         specifier: catalog:default
         version: 31.0.1(@noble/hashes@1.8.0)
@@ -3495,8 +3495,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@5.5.1:
-    resolution: {integrity: sha512-yGfcrUmqLe9gF2XWYmoS05HHltnn8w+OW/F7EYBUXXTnqTRjOcliEcSQ/K4joI5ioKhwkAemxHAnxMNuwT5JLg==}
+  js-yaml@5.6.0:
+    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
     hasBin: true
 
   jsdoc-type-pratt-parser@9.5.0:
@@ -8226,7 +8226,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@5.5.1:
+  js-yaml@5.6.0:
     dependencies:
       argparse: 3.0.3
 

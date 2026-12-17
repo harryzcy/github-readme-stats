@@ -87,7 +87,7 @@
     "@testing-library/jest-dom": "8.0.0",
     "@uppercod/css-to-object": "1.1.1",
     "graphql": "17.1.0",
-    "js-yaml": "5.5.1",
+    "js-yaml": "5.6.0",
     "jsdom": "catalog:default",
     "nock": "catalog:default",
     "vitest": "catalog:default"
