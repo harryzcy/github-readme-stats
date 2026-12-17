@@ -35,7 +35,7 @@
     "react-spinners": "^0.17.1",
     "react-toastify": "^11.2.0",
     "redux": "^5.0.1",
-    "starlight-links-validator": "0.27.1",
+    "starlight-links-validator": "0.27.2",
     "tailwindcss": "4.3.5",
     "uuid": "^14.0.3",
     "vitest": "catalog:default"
