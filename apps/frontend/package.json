@@ -32,7 +32,7 @@
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
     "react-redux": "^9.3.1",
-    "react-spinners": "^0.17.1",
+    "react-spinners": "^0.18.0",
     "react-toastify": "^11.2.0",
     "redux": "^5.0.1",
     "starlight-links-validator": "0.27.2",
