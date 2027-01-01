@@ -18,7 +18,7 @@ export type GistInfoQuery = {
     gist: {
       description: string | null;
       stargazerCount: number;
-      owner: { login: string } | { login: string } | null;
+      owner: { login: string } | null;
       forks: { totalCount: number };
       files: Array<{
         name: string | null;

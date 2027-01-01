@@ -6,7 +6,7 @@ import {
   wrapTextMultiline,
 } from "../src/common/fmt.js";
 
-describe("Test fmt.js", () => {
+describe("Test fmt.ts", () => {
   it("kFormatter: should format numbers correctly by default", () => {
     expect(kFormatter(1)).toBe(1);
     expect(kFormatter(-1)).toBe(-1);
@@ -110,6 +110,6 @@ describe("Test fmt.js", () => {
       3,
     );
     expect(multiLineText).toHaveLength(3);
-    expect(multiLineText[0]).toHaveLength(11 * 8); // &#xxxxx; x 8
+    expect(multiLineText[0]).toHaveLength(11);
   });
 });

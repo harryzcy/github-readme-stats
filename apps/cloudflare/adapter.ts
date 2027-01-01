@@ -16,6 +16,14 @@ export class RequestAdapter {
     this.params = Object.fromEntries(new URL(request.url).searchParams);
   }
 
+  get method(): string {
+    return this.request.method;
+  }
+
+  get url(): string {
+    return this.request.url;
+  }
+
   get query(): Record<string, string> {
     return this.params;
   }
@@ -23,6 +31,7 @@ export class RequestAdapter {
 
 export class ResponseAdapter {
   readonly headers: Record<string, string> = {};
+  statusCode = 200;
   body = "";
 
   /**
@@ -50,10 +59,18 @@ export class ResponseAdapter {
   }
 
   /**
+   * @param body Response body.
+   */
+  end(body = ""): void {
+    this.body = body;
+  }
+
+  /**
    * @returns Cloudflare Workers response.
    */
   toResponse(): Response {
     return new Response(this.body, {
+      status: this.statusCode,
       headers: this.headers,
     });
   }

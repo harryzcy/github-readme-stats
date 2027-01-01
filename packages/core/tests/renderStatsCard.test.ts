@@ -75,6 +75,20 @@ describe("Test renderStatsCard", () => {
     );
   });
 
+  it("should encode special characters in the name exactly once", () => {
+    document.body.innerHTML = renderStatsCard({
+      ...stats,
+      name: "Jürgen O'Brien",
+    });
+
+    expect(document.querySelector(".header")).toHaveTextContent(
+      "Jürgen O'Brien's GitHub Stats",
+    );
+    expect(document.querySelector("title")).toHaveTextContent(
+      "Jürgen O'Brien's GitHub Stats, Rank:",
+    );
+  });
+
   it("should hide individual stats", () => {
     document.body.innerHTML = renderStatsCard(stats, {
       hide: ["issues", "prs", "contribs"],
@@ -490,12 +504,10 @@ describe("Test renderStatsCard", () => {
 
 describe("test stats API", () => {
   it("should return a permanent error for an invalid color parameter", async () => {
-    const result = await statsApi(
-      // api handler accepts a partial options object at runtime
-      { username: "user", title_color: "not-a-color" } as Parameters<
-        typeof statsApi
-      >[0],
-    );
+    const result = await statsApi({
+      username: "user",
+      title_color: "not-a-color",
+    });
 
     expect(result.status).toBe("error - permanent");
     expect(result.content).toContain(

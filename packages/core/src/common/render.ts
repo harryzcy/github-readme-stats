@@ -35,7 +35,7 @@ const flexLayout = ({
   let lastSize = 0;
   // filter() for filtering out empty strings
   return items.filter(Boolean).map((item, i) => {
-    const size = sizes[i] || 0;
+    const size = sizes[i] ?? 0;
     let transform = `translate(${lastSize}, 0)`;
     if (direction === "column") {
       transform = `translate(0, ${lastSize})`;
@@ -371,6 +371,7 @@ const ERROR_CARD_LENGTH = 576.5;
 const UPSTREAM_API_ERRORS = [
   TRY_AGAIN_LATER,
   SECONDARY_ERROR_MESSAGES.MAX_RETRY,
+  SECONDARY_ERROR_MESSAGES.BAD_CREDENTIALS,
 ];
 
 /**

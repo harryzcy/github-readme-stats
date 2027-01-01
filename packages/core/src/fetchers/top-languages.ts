@@ -27,7 +27,7 @@ const fetcher = createGraphQLFetcher(TopLanguagesDocument, "token");
  * @returns Top languages data.
  */
 const fetchTopLanguages = async (
-  username: string,
+  username: string | undefined,
   exclude_repo: Array<string> = [],
   size_weight = 1,
   count_weight = 0,
@@ -106,7 +106,7 @@ const fetchTopLanguages = async (
 
     // same language seen again: add to its size and bump count; else reset to 1
     let langSize = edge.size;
-    if (existing && edge.node.name === existing.name) {
+    if (existing?.name === edge.node.name) {
       langSize = edge.size + existing.size;
       repoCount = existing.count + 1;
     } else {
