@@ -94,7 +94,7 @@ jobs:
       - name: Typecheck
         run: |
           pnpm exec turbo run typecheck --filter=./apps/cloudflare --filter=./apps/backend
-          pnpm exec tsc -p tsconfig.scripts.json
+          pnpm exec tsc -p tsconfig.json
 
       # Wrangler resolves core through its build output.
       - name: Build packages

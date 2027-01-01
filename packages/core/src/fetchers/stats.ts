@@ -134,11 +134,9 @@ const statsFetcher = async ({
 
   if (extraRepoNodes.length > 0) {
     // deep copy to avoid mutating the response cached by the frontend
-    stats = structuredClone({
-      data: stats.data,
-      statusText: stats.statusText,
-    });
-    stats.data.data.user?.repositories.nodes?.push(...extraRepoNodes);
+    const data = structuredClone(stats.data);
+    data.data.user?.repositories.nodes?.push(...extraRepoNodes);
+    stats = { data, statusText: stats.statusText };
   }
 
   return stats;
@@ -590,7 +588,7 @@ const fetchAllTimeReposContributedTo = async (
  * @returns Stats data.
  */
 const fetchStats = async (
-  username: string,
+  username: string | undefined,
   include_all_commits = false,
   exclude_repo: Array<string> = [],
   include_merged_pull_requests = false,
@@ -758,7 +756,6 @@ const fetchStats = async (
     prs: stats.totalPRs,
     reviews: stats.totalReviews,
     issues: stats.totalIssues,
-    repos: user.repositories.totalCount,
     stars: stats.totalStars,
     followers: user.followers.totalCount,
   });

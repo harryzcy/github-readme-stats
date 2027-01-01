@@ -8,8 +8,8 @@ const SINGLE_VERSION: Array<string> = [
   "axios",
   "axios-cache-interceptor",
   "astro",
-  "@astrojs/markdown-satteri",
   "jsdoc-type-pratt-parser",
+  "@astrojs/mdx",
 ];
 
 const lockfile = fs.readFileSync("pnpm-lock.yaml", "utf8").split("\n");

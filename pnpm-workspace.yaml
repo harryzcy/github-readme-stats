@@ -9,6 +9,17 @@ catalog:
   nock: 15.0.7
   vitest: 5.0.0
 
+overrides:
+  # @astrojs/mdx 8.2+ requires the peer @astrojs/markdown-satteri@^0.5, but @astrojs/starlight
+  # (0.43.4) and starlight-links-validator (0.27.2) still depend on ^0.4. 8.1.6 is the last
+  # mdx release with a ^0.4 peer. Drop this once Starlight moves to markdown-satteri 0.5.
+  "@astrojs/mdx": 8.1.6
+
+# node-domexception is deprecated in favour of the native DOMException, which it already uses when
+# available. Silence the warning for this exact version only.
+allowedDeprecatedVersions:
+  node-domexception: 1.0.0
+
 # Deliberately stricter than pnpm's 1440 default (7 days vs 1)
 minimumReleaseAge: 10080
 
